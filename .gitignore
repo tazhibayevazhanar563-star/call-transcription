@@ -1,2 +1,2 @@
-# Ключ API — не коммитить
-config.json
+# Ключ API — не коммитить (только корневой config.json)
+/config.json
