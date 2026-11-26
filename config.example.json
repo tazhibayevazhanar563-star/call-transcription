@@ -1,0 +1,6 @@
+{
+  "port": 8080,
+  "apiKey": "",
+  "model": "claude-opus-5-5",
+  "effort": "medium"
+}

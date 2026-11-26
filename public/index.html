@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расшифровка звонков</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Расшифровка звонков</h1>
+      <p class="lead">Загрузите запись разговора — получите его в виде переписки «Оператор — Клиент» с временем каждой реплики и коротким резюме для отчёта.</p>
+    </div>
+    <div>
+      <label class="drop" id="drop">
+        <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 13v0M7.5 9v8M12 5v16M16.5 8v10M21 11v4"/></svg></div>
+        <div><b>Выберите или перетащите аудиофайлы</b><span>MP3, WAV, OGG/Opus, M4A/AAC, WEBM, FLAC — можно несколько сразу</span></div>
+        <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.webm,.flac" multiple>
+      </label>
+      <div class="opts">
+        <label>Стерео-запись, левый канал:
+          <select id="left"><option value="op">Оператор</option><option value="cl">Клиент</option></select>
+        </label>
+        <label title="Номера телефонов и карт заменяются метками до отправки текста в ИИ и в сводном отчёте">
+          <input type="checkbox" id="mask" checked> Скрывать телефоны и карты для ИИ
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="model" id="model"><span id="mtext">Модель распознавания загрузится при первом файле (≈100 МБ, один раз).</span><div class="meter" id="mbar" hidden><i></i></div></div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="main">
+    <aside class="side">
+      <h2>Звонки</h2>
+      <div class="list" id="list"><p class="lead" style="font-size:14px">Пока пусто.</p></div>
+      <div class="report" id="report" hidden>
+        <p>Для отчёта руководству — все обработанные звонки одним файлом.</p>
+        <button class="acc" id="aiAll" hidden>Резюме для всех звонков</button>
+        <button id="csvAll">Сводная таблица (.csv)</button>
+        <button id="txtAll">Все расшифровки (.txt)</button>
+      </div>
+    </aside>
+    <section class="panel" id="panel">
+      <div class="empty">
+        <svg width="320" height="150" viewBox="0 0 320 150" aria-hidden="true">
+          <rect x="20" y="14" width="170" height="36" rx="12" fill="var(--cl)" stroke="var(--line)"/>
+          <rect x="34" y="28" width="120" height="8" rx="4" fill="var(--line)"/>
+          <rect x="120" y="60" width="180" height="36" rx="12" fill="var(--op)"/>
+          <rect x="134" y="74" width="140" height="8" rx="4" fill="#ff4f00" opacity=".45"/>
+          <rect x="20" y="106" width="140" height="36" rx="12" fill="var(--cl)" stroke="var(--line)"/>
+          <rect x="34" y="120" width="96" height="8" rx="4" fill="var(--line)"/>
+        </svg>
+        Здесь появится переписка выбранного звонка.<br>Распознавание идёт на этом компьютере — аудио никуда не отправляется.
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
